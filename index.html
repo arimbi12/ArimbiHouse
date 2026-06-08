@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArimbiHouse - Perabotan Rumah Modern</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <span class="logo-icon">◈</span>
+                ArimbiHouse
+            </a>
+            
+            <nav class="nav">
+                <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Beranda</a>
+                <a href="#" onclick="showPage('products')" class="nav-link" data-page="products">Produk</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="handleSearch(event)">
+                    <button onclick="performSearch()">🔍</button>
+                </div>
+                <button class="icon-btn" onclick="showPage('cart')">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="icon-btn" onclick="showModal('loginModal')">👤</button>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-search">
+            <input type="text" id="mobileSearchInput" placeholder="Cari produk..." onkeyup="handleSearch(event)">
+            <button onclick="performSearch()">🔍</button>
+        </div>
+        <a href="#" onclick="showPage('home'); toggleMobileMenu()">Beranda</a>
+        <a href="#" onclick="showPage('products'); toggleMobileMenu()">Produk</a>
+        <a href="#" onclick="showPage('cart'); toggleMobileMenu()">Keranjang</a>
+        <a href="#" onclick="showModal('loginModal'); toggleMobileMenu()">Login</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section class="page active" id="homePage">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Wujudkan Rumah Impian Anda</h1>
+                    <p>Temukan koleksi perabotan modern berkualitas tinggi dengan desain elegan untuk setiap ruangan.</p>
+                    <button class="btn btn-primary btn-lg" onclick="showPage('products')">
+                        Jelajahi Koleksi
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categories Section -->
+            <div class="section">
+                <div class="container">
+                    <h2 class="section-title">Kategori Populer</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" onclick="filterByCategory('ruang-tamu')">
+                            <div class="category-icon">🛋️</div>
+                            <h3>Ruang Tamu</h3>
+                            <p>Sofa, meja, dan dekorasi</p>
+                        </div>
+                        <div class="category-card" onclick="filterByCategory('kamar-tidur')">
+                            <div class="category-icon">🛏️</div>
+                            <h3>Kamar Tidur</h3>
+                            <p>Tempat tidur dan lemari</p>
+                        </div>
+                        <div class="category-card" onclick="filterByCategory('dapur')">
+                            <div class="category-icon">🍳</div>
+                            <h3>Dapur</h3>
+                            <p>Meja makan dan kabinet</p>
+                        </div>
+                        <div class="category-card" onclick="filterByCategory('kantor')">
+                            <div class="category-icon">💼</div>
+                            <h3>Kantor</h3>
+                            <p>Meja kerja dan kursi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured Products -->
+            <div class="section section-gray">
+                <div class="container">
+                    <h2 class="section-title">Produk Unggulan</h2>
+                    <div class="products-grid" id="featuredProducts"></div>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="section">
+                <div class="container">
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🚚</div>
+                            <h3>Gratis Pengiriman</h3>
+                            <p>Untuk pembelian di atas Rp 2.000.000</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔄</div>
+                            <h3>Garansi 30 Hari</h3>
+                            <p>Pengembalian mudah tanpa ribet</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🛡️</div>
+                            <h3>Pembayaran Aman</h3>
+                            <p>Transaksi terenkripsi 100%</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💬</div>
+                            <h3>Support 24/7</h3>
+                            <p>Tim kami siap membantu Anda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page -->
+        <section class="page" id="productsPage">
+            <div class="container">
+                <div class="products-layout">
+                    <!-- Sidebar Filter -->
+                    <aside class="sidebar">
+                        <div class="filter-section">
+                            <h3>Kategori</h3>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="all" checked onchange="applyFilters()">
+                                    <span>Semua Kategori</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="ruang-tamu" onchange="applyFilters()">
+                                    <span>Ruang Tamu</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="kamar-tidur" onchange="applyFilters()">
+                                    <span>Kamar Tidur</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="dapur" onchange="applyFilters()">
+                                    <span>Dapur</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="kantor" onchange="applyFilters()">
+                                    <span>Kantor</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h3>Rentang Harga</h3>
+                            <div class="price-inputs">
+                                <input type="number" id="minPrice" placeholder="Min" onchange="applyFilters()">
+                                <span>-</span>
+                                <input type="number" id="maxPrice" placeholder="Max" onchange="applyFilters()">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h3>Urutkan</h3>
+                            <select id="sortSelect" onchange="applyFilters()">
+                                <option value="default">Default</option>
+                                <option value="price-low">Harga: Rendah ke Tinggi</option>
+                                <option value="price-high">Harga: Tinggi ke Rendah</option>
+                                <option value="name">Nama: A-Z</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-secondary" onclick="resetFilters()">Reset Filter</button>
+                    </aside>
+                    
+                    <!-- Products Grid -->
+                    <div class="products-content">
+                        <div class="products-header">
+                            <h2>Semua Produk</h2>
+                            <span id="productCount">0 produk</span>
+                        </div>
+                        <div class="products-grid" id="productsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page -->
+        <section class="page" id="productDetailPage">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('products')">← Kembali ke Produk</button>
+                <div class="product-detail" id="productDetail"></div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section class="page" id="cartPage">
+            <div class="container">
+                <h2 class="page-title">Keranjang Belanja</h2>
+                <div class="cart-layout">
+                    <div class="cart-items" id="cartItems"></div>
+                    <div class="cart-summary" id="cartSummary"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section class="page" id="checkoutPage">
+            <div class="container">
+                <h2 class="page-title">Checkout</h2>
+                <div class="checkout-layout">
+                    <form class="checkout-form" id="checkoutForm" onsubmit="processCheckout(event)">
+                        <div class="form-section">
+                            <h3>Informasi Pengiriman</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Nama Lengkap</label>
+                                    <input type="text" name="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nomor Telepon</label>
+                                    <input type="tel" name="phone" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Alamat Lengkap</label>
+                                    <textarea name="address" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Kota</label>
+                                    <input type="text" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Kode Pos</label>
+                                    <input type="text" name="postalCode" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Metode Pembayaran</h3>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="transfer" checked>
+                                    <div class="payment-card">
+                                        <span class="payment-icon">🏦</span>
+                                        <span>Transfer Bank</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cod">
+                                    <div class="payment-card">
+                                        <span class="payment-icon">💵</span>
+                                        <span>Bayar di Tempat (COD)</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="ewallet">
+                                    <div class="payment-card">
+                                        <span class="payment-icon">📱</span>
+                                        <span>E-Wallet</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            Konfirmasi Pesanan
+                        </button>
+                    </form>
+                    
+                    <div class="order-summary" id="orderSummary"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+            <div class="modal-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Daftar</button>
+            </div>
+            
+            <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            
+            <form class="auth-form hidden" id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Konfirmasi Password</label>
+                    <input type="password" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Daftar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content modal-success">
+            <div class="success-icon">✓</div>
+            <h3>Pesanan Berhasil!</h3>
+            <p>Terima kasih telah berbelanja di ArimbiHouse. Pesanan Anda sedang diproses.</p>
+            <p class="order-number">No. Pesanan: <strong id="orderNumber"></strong></p>
+            <button class="btn btn-primary" onclick="closeModal('successModal'); showPage('home')">
+                Kembali ke Beranda
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4><span class="logo-icon">◈</span> ArimbiHouse</h4>
+                    <p>Wujudkan rumah impian Anda dengan koleksi perabotan modern berkualitas tinggi.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <a href="#" onclick="showPage('home')">Beranda</a>
+                    <a href="#" onclick="showPage('products')">Produk</a>
+                    <a href="#" onclick="showPage('cart')">Keranjang</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Kategori</h4>
+                    <a href="#" onclick="filterByCategory('ruang-tamu')">Ruang Tamu</a>
+                    <a href="#" onclick="filterByCategory('kamar-tidur')">Kamar Tidur</a>
+                    <a href="#" onclick="filterByCategory('dapur')">Dapur</a>
+                    <a href="#" onclick="filterByCategory('kantor')">Kantor</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <p>📍 Cicalengka, Indonesia</p>
+                    <p>📞 (021) 1234-5678</p>
+                    <p>✉️ info@ArimbiHouse.id</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ArimbiHouse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
